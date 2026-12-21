@@ -1,66 +1,21 @@
-# Weather_Dashboard
+# Weather Dashboard
 
-Unit 06 Server-Side APIs Homework: Weather Dashboard
-Developers are often tasked with retrieving data from another application's API and using it in the context of their own. Third-party APIs allow developers to access their data and functionality by making requests with specific parameters to a URL. In this homework assignment, your challenge is to build a weather dashboard using the OpenWeather API.
+Search any city for current conditions and a 5-day forecast outlook, with saved search history in the browser.
 
-Instructions
-Build a weather dashboard application with search functionality to find current weather conditions and 5 day forcast weather outlook for multiple cities. Following the common templates for user stories, we can frame this challenge as follows:
+**Live demo:** https://letmego1st.github.io/Weather_Dashboard/
 
-As a traveler
-I want to see the weather outlook for multiple cities
-so that I can plan a trip accordingly
-How do you deliver this? Here are some guidelines:
+## Enhanced version
 
-Use the OpenWeather API to retrieve weather data for cities. The documentation includes a section called "How to start" that will provide basic setup and usage instructions.
+This branch rebuilds the dashboard as a modern, mobile-first weather app in a single self-contained `index.html` (inline CSS/JS, no jQuery, Bootstrap, or Moment):
 
-Use AJAX, Async, or Fetch to hook into the API to retrieve data in JSON format.
+- City search with live suggestions, plus a geolocation button
+- Current conditions: temperature, feels-like, humidity, wind, UV index, pressure, sunrise/sunset
+- Next-24-hours forecast strip and 7-day forecast with temperature-range bars
+- °F/°C toggle and saved search history (localStorage)
+- Dynamic gradient background that changes with conditions and time of day, glassmorphism cards, accessible labels/focus states, and Add-to-Home-Screen support for iPhone
 
-Your app will run in the browser and feature dynamically updated HTML and CSS powered by jQuery.
+Weather data comes from the keyless [Open-Meteo](https://open-meteo.com/) geocoding and forecast APIs, so no API key is embedded in the client code. The previous `script.js` (which contained a hard-coded OpenWeather key) is replaced with a stub; that old key still exists in git history and should be rotated/revoked in the OpenWeather dashboard. `style.css` is no longer referenced.
 
-Display the following under current weather conditions:
+## Tech
 
-City
-
-Date
-
-Icon image (visual representation of weather conditions)
-
-Temperature
-
-Humidity
-
-Wind speed
-
-UV index
-
-Include a search history so that users can access their past search terms. Clicking on the city name should perform a new search that returns current and future conditions for that city.
-
-Include a 5-Day Forecast below the current weather conditions. Each day for the 5-Day Forecast should display the following:
-
-Date
-
-Icon image (visual representation of weather conditions)
-
-Temperature
-
-Humidity
-
-weather dashboard
-
-Usage:
-![06-server-side-apis-homework-demo](https://user-images.githubusercontent.com/119816112/226434646-de085b2f-4fbf-41ae-b712-3a7d71be6edb.png)
-
-weather dashboard
-
-Deployment:
-https://letmego1st.github.io/Weather_Dashboard/
-
-References:
-Udemy: Web API's JavaScript Fetch getting JSON Data fun with API's
-
-Youtube - Build a Weather App with Javascript in 6 mins
-
-https://github.com/KateMcRo
-
-Week 6 reading assignment
-
+HTML, CSS, and vanilla JavaScript · Open-Meteo APIs · localStorage
